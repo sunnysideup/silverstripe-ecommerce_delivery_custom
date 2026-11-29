@@ -7,12 +7,13 @@ use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldConfig_RelationEditor;
 use SilverStripe\Forms\TextField;
-use SilverStripe\ORM\DataExtension;
+
+use SilverStripe\Core\Extension;
 use Sunnysideup\Ecommerce\Forms\Gridfield\Configs\GridFieldEditOriginalPageConfigWithDelete;
 use Sunnysideup\Ecommerce\Pages\Product;
 use Sunnysideup\EcommerceDeliveryCustom\Model\EcommerceCustomDeliveryPostalCode;
 
-class EcommerceCustomDeliveryEcommerceDBConfigExtension extends DataExtension
+class EcommerceCustomDeliveryEcommerceDBConfigExtension extends Extension
 {
     private static $db = [
         'DeliveryChargeTitle' => 'Varchar',
@@ -42,8 +43,8 @@ class EcommerceCustomDeliveryEcommerceDBConfigExtension extends DataExtension
                 new TextField('DeliveryChargeTitle', 'Delivery Charge Title'),
                 new CurrencyField('PriceWithoutApplicableProducts', 'Standard Delivery Charge without Special Products in order'),
                 new CurrencyField('PriceWithApplicableProducts', 'Standard Delivery Charge with Special Products in order'),
-                new GridField('DeliverySpecialChargedProducts', 'Products with special Delivery Charge', $this->owner->DeliverySpecialChargedProducts(), GridFieldEditOriginalPageConfigWithDelete::create()),
-                new GridField('SpecialPricePostalCodes', 'Special Price Postal Codes', $this->owner->SpecialPricePostalCodes(), GridFieldConfig_RelationEditor::create()),
+                new GridField('DeliverySpecialChargedProducts', 'Products with special Delivery Charge', $this->getOwner()->DeliverySpecialChargedProducts(), GridFieldEditOriginalPageConfigWithDelete::create()),
+                new GridField('SpecialPricePostalCodes', 'Special Price Postal Codes', $this->getOwner()->SpecialPricePostalCodes(), GridFieldConfig_RelationEditor::create()),
             ]
         );
     }

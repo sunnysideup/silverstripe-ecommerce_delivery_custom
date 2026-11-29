@@ -1,6 +1,6 @@
-SilverStripe\ORM\DatabaseAdmin:
+
+SilverStripe\Dev\Command\DbBuild:
   classname_value_remapping:
-    classname_value_remapping:
-      EcommerceCustomDeliveryPostalCode: Sunnysideup\EcommerceDeliveryCustom\Model\EcommerceCustomDeliveryPostalCode
-      EcommerceCustomDeliveryModifier: Sunnysideup\EcommerceDeliveryCustom\Model\Modifiers\EcommerceCustomDeliveryModifier
-      EcommerceCustomDeliveryEcommerceDBConfigExtension: Sunnysideup\EcommerceDeliveryCustom\Extensions\EcommerceCustomDeliveryEcommerceDBConfigExtension
+    EcommerceCustomDeliveryPostalCode: Sunnysideup\EcommerceDeliveryCustom\Model\EcommerceCustomDeliveryPostalCode
+    EcommerceCustomDeliveryModifier: Sunnysideup\EcommerceDeliveryCustom\Model\Modifiers\EcommerceCustomDeliveryModifier
+    EcommerceCustomDeliveryEcommerceDBConfigExtension: Sunnysideup\EcommerceDeliveryCustom\Extensions\EcommerceCustomDeliveryEcommerceDBConfigExtension
