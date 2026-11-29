@@ -25,7 +25,7 @@
   ],
   "require": {
     "sunnysideup/ecommerce": "dev-main",
-    "silverstripe/recipe-cms": "^4 || ^5"
+    "silverstripe/recipe-cms": "^6.0"
   },
   "extra": {},
   "autoload": {
