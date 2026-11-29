@@ -27,7 +27,7 @@
     "sunnysideup/ecommerce": "5.x-dev",
     "silverstripe/recipe-cms": "^4 || ^5"
   },
-  "extra": [],
+  "extra": {},
   "autoload": {
     "psr-4": {
       "Sunnysideup\\EcommerceDeliveryCustom\\": "src/"
