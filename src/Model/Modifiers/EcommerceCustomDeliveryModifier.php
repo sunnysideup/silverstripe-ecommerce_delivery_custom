@@ -50,7 +50,7 @@ class EcommerceCustomDeliveryModifier extends OrderModifier
 
     private static $plural_name = 'Delivery Charges';
 
-    public function i18n_plural_name()
+    public function plural_name()
     {
         return self::$plural_name;
     }
@@ -166,16 +166,15 @@ class EcommerceCustomDeliveryModifier extends OrderModifier
         $nonSpecialPrice = $postalCodeObjectOrDefaultConfig->PriceWithoutApplicableProducts;
         if ($specialCount) {
             return $specialPrice;
-        } else {
-            return $nonSpecialPrice;
         }
+        return $nonSpecialPrice;
     }
 
     // ######################################## *** Type Functions (IsChargeable, IsDeductable, IsNoChange, IsRemoved)
 
     // ######################################## *** standard database related functions (e.g. onBeforeWrite, onAfterWrite, etc...)
 
-    public function onBeforeWrite()
+    protected function onBeforeWrite()
     {
         parent::onBeforeWrite();
     }
@@ -214,9 +213,8 @@ class EcommerceCustomDeliveryModifier extends OrderModifier
         }
         if ($special) {
             return $specialCount;
-        } else {
-            return $nonSpecialCount;
         }
+        return $nonSpecialCount;
     }
 
     /**

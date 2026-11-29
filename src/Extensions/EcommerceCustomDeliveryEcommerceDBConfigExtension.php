@@ -40,11 +40,11 @@ class EcommerceCustomDeliveryEcommerceDBConfigExtension extends Extension
         $fields->addFieldsToTab(
             'Root.Delivery',
             [
-                new TextField('DeliveryChargeTitle', 'Delivery Charge Title'),
-                new CurrencyField('PriceWithoutApplicableProducts', 'Standard Delivery Charge without Special Products in order'),
-                new CurrencyField('PriceWithApplicableProducts', 'Standard Delivery Charge with Special Products in order'),
-                new GridField('DeliverySpecialChargedProducts', 'Products with special Delivery Charge', $this->getOwner()->DeliverySpecialChargedProducts(), GridFieldEditOriginalPageConfigWithDelete::create()),
-                new GridField('SpecialPricePostalCodes', 'Special Price Postal Codes', $this->getOwner()->SpecialPricePostalCodes(), GridFieldConfig_RelationEditor::create()),
+                TextField::create('DeliveryChargeTitle', 'Delivery Charge Title'),
+                CurrencyField::create('PriceWithoutApplicableProducts', 'Standard Delivery Charge without Special Products in order'),
+                CurrencyField::create('PriceWithApplicableProducts', 'Standard Delivery Charge with Special Products in order'),
+                GridField::create('DeliverySpecialChargedProducts', 'Products with special Delivery Charge', $this->getOwner()->DeliverySpecialChargedProducts(), GridFieldEditOriginalPageConfigWithDelete::create()),
+                GridField::create('SpecialPricePostalCodes', 'Special Price Postal Codes', $this->getOwner()->SpecialPricePostalCodes(), GridFieldConfig_RelationEditor::create()),
             ]
         );
     }
